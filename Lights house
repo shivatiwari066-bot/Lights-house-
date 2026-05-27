@@ -1,0 +1,88 @@
+import streamlit as st
+
+# Page Configuration for Web view
+st.set_page_config(
+    page_title="MVVNL Web Portal Utility", 
+    page_icon="⚡", 
+    layout="centered"
+)
+
+# Custom Styling for Web Look
+st.markdown("""
+    <style>
+    .main-title { text-align: center; color: #FF4B4B; font-weight: bold; }
+    .sub-title { text-align: center; color: #555555; margin-bottom: 20px; }
+    .card { background-color: #f9f9f9; padding: 20px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 15px; }
+    </style>
+""", unsafe_allowed_html=True)
+
+# Web Page Headers
+st.markdown("<h1 class='main-title'>⚡ MVVNL (UPPCL) Online Sewayein</h1>", unsafe_allowed_html=True)
+st.markdown("<p class='sub-title'>Ab ek hi jagah se apna bill check karein, mobile number update karein aur shikayat darj karein.</p>", unsafe_allowed_html=True)
+
+st.markdown("---")
+
+# --- SECTION 1: ACCOUNT NUMBER SE BILL CHECK ---
+st.markdown("<div class='card'><h3>📋 1. Bijli Bill Check Karein</h3>", unsafe_allowed_html=True)
+account_no = st.text_input("Apna 10 ya 12 digit ka Account Number / Consumer ID dalein:", max_chars=12, key="bill_acc")
+
+if st.button("Bill Check Link Kholein", type="primary"):
+    if account_no.strip() == "" or not account_no.isdigit():
+        st.error("Kripya ek sahi Account Number darj karein!")
+    else:
+        # Official UPPCL Unified Portal Link for Bill Payment
+        bill_url = "https://consumer.uppcl.org/wss/pay_bill_home"
+        st.success("Neeche diye gaye link par click karke direct bill dekhein:")
+        st.markdown(f"[👉 **Yahan Click Karke Bill Dekhein**]({bill_url})", unsafe_allowed_html=True)
+st.markdown("</div>", unsafe_allowed_html=True)
+
+
+# --- SECTION 2: MOBILE NUMBER UPDATE ---
+st.markdown("<div class='card'><h3>📲 2. Mobile Number Update Karein</h3>", unsafe_allowed_html=True)
+st.write("Apne electricity connection mein naya mobile number link ya change karne ke liye niche click karein.")
+
+# Official Link for updating contact details
+update_mobile_url = "https://consumer.uppcl.org/wss/update_contact_details"
+
+st.markdown(f"""
+<a href="{update_mobile_url}" target="_blank">
+    <button style="background-color:#4CAF50; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; font-weight:bold;">
+        🔄 Mobile Number Update Page Kholein
+    </button>
+</a>
+""", unsafe_allowed_html=True)
+st.markdown("</div>", unsafe_allowed_html=True)
+
+
+# --- SECTION 3: 1912 HELPLINE & SHIKAYAT ---
+st.markdown("<div class='card'><h3>📞 3. 1912 Helpline & Shikayat (Complaint)</h3>", unsafe_allowed_html=True)
+st.write("Bijli na aane par ya kisi bhi samasya ke liye direct action lein:")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    # Direct Call Button (Mobile users ke liye dialer khol dega)
+    st.markdown("""
+    <a href="tel:1912">
+        <button style="width:100%; background-color:#008CBA; color:white; padding:10px; border:none; border-radius:5px; font-weight:bold;">
+            📞 Direct Call 1912
+        </button>
+    </a>
+    """, unsafe_allowed_html=True)
+
+with col2:
+    # Online Complaint Tracking/Registration Link
+    complaint_url = "https://consumer.uppcl.org/wss/auth/login"
+    st.markdown(f"""
+    <a href="{complaint_url}" target="_blank">
+        <button style="width:100%; background-color:#f44336; color:white; padding:10px; border:none; border-radius:5px; font-weight:bold;">
+            ✍️ Online Shikayat Darj Karein
+        </button>
+    </a>
+    """, unsafe_allowed_html=True)
+st.markdown("</div>", unsafe_allowed_html=True)
+
+
+# Footer
+st.markdown("---")
+st.caption("ℹ️ Yeh ek independent utility web app hai jo users ki madad ke liye banayi gayi hai. Saara data UPPCL/MVVNL ke official servers se chalta hai.")
